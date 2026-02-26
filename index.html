@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FlowSuite – Dashboard Social Media</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+:root {
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --border-subtle: #d8bebe;
+  --primary: #095227;
+  --primary-soft: #66ad86;
+  --text-main: #000000;
+  --text-muted: #555555;
+  --radius-lg: 16px;
+  --shadow-soft: 0 2px 12px rgba(9,82,39,0.07);
+  --transition-fast: 0.18s ease-out;
+  --sidebar-width: 220px;
+}
+
+*,*::before,*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f3f0;
+  color: var(--text-main);
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* TOPBAR */
+.topbar {
+  height: 64px; padding: 8px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #095227; color: #ffffff;
+  border-bottom: 1px solid #063d1c;
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.logo-img {
+  height: 40px;
+  filter: invert(1) brightness(2);
+}
+.top-nav { display: flex; gap: 8px; margin: 0 32px; flex: 1; justify-content: center; }
+.top-nav-btn {
+  padding: 7px 14px; border-radius: 999px; border: none;
+  background: transparent; color: rgba(255,255,255,0.8); font-size: 13px; cursor: pointer;
+}
+.top-nav-btn.active, .top-nav-btn.nav-item.active {
+  background: #66ad86; color: #000000;
+  box-shadow: 0 4px 12px rgba(102,173,134,0.4);
+}
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.user-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.25);
+  font-size: 12px; color: #ffffff;
+}
+.user-avatar {
+  width: 22px; height: 22px; border-radius: 999px; background: #66ad86;
+  display: flex; align-items: center; justify-content: center;
+  color: #095227; font-weight: 700; font-size: 12px;
+}
+.user-name { white-space: nowrap; }
+
+/* LAYOUT */
+.layout { display: flex; min-height: calc(100vh - 64px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-width); padding: 16px 10px;
+  border-right: 1px solid #d8bebe; background: #ffffff;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.sidebar-section { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-section-secondary { border-top: 1px solid #d8bebe; padding-top: 12px; }
+.sidebar-title { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #095227; margin: 0 4px 2px; }
+.side-link {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px;
+  border-radius: 10px; border: none; background: transparent;
+  color: var(--text-muted); font-size: 14px; cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+.side-link:hover { background: rgba(216,190,190,0.3); color: #000000; transform: translateX(2px); }
+.side-link-active { background: rgba(102,173,134,0.15); color: #095227; font-weight: 600; }
+.side-link-add { margin-top: 4px; font-size: 13px; color: #095227; font-weight: 600; }
+.side-icon { width: 22px; height: 22px; border-radius: 6px; background: #d8bebe; display: inline-block; }
+.side-icon-tiktok { background: #000000; }
+.side-icon-instagram { background: linear-gradient(135deg, #66ad86, #095227); }
+.side-icon-facebook { background: #095227; }
+.side-icon-youtube { background: #000000; }
+.side-icon-linkedin { background: #095227; }
+
+/* CONTENT */
+.content { flex: 1; padding: 20px 24px 32px; }
+.screen { display: none; }
+.screen-active { display: block; }
+.screen-header h1 { margin: 0 0 4px; font-size: 24px; color: #000000; }
+.screen-header p { margin: 0 0 18px; color: var(--text-muted); font-size: 14px; }
+
+/* CARDS */
+.card {
+  background: #ffffff; border-radius: var(--radius-lg);
+  padding: 16px 18px; box-shadow: var(--shadow-soft);
+  border: 1px solid #d8bebe;
+}
+.card-header h2 { margin: 0 0 4px; font-size: 17px; }
+.card-header p { margin: 0 0 12px; color: var(--text-muted); font-size: 13px; }
+
+/* GUEST CARDS */
+.guest-card {
+  border-radius: 18px; padding: 14px 16px; background: #ffffff;
+  border: 1px solid #d8bebe; box-shadow: var(--shadow-soft); font-size: 13px;
+}
+.guest-metric-lg { margin: 4px 0; font-size: 24px; font-weight: 700; }
+.guest-metric { margin: 0; font-size: 22px; font-weight: 700; }
+.guest-positive { margin: 2px 0 8px; font-size: 12px; color: #095227; font-weight: 600; }
+.guest-muted { color: var(--text-muted); font-size: 12px; }
+.guest-row-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.guest-wrapper { display: flex; flex-direction: column; gap: 16px; }
+.guest-row { display: grid; gap: 16px; }
+.guest-row-top { grid-template-columns: 2fr 3fr; }
+.guest-row-socials { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.guest-row-bottom { grid-template-columns: 3fr 2fr; }
+
+.guest-income { background: linear-gradient(145deg, rgba(102,173,134,0.08), #ffffff); }
+.guest-income-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.guest-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.guest-income-value { font-size: 26px; font-weight: 700; color: #095227; }
+.guest-income-actions { display: flex; gap: 8px; }
+.guest-btn-small { padding: 6px 10px; font-size: 12px; }
+.guest-income-sub { margin-top: 8px; font-size: 12px; }
+
+.guest-live { background: linear-gradient(145deg, rgba(216,190,190,0.2), #ffffff); }
+.guest-live-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.guest-live-item { border-radius: 14px; padding: 6px 8px; background: #ffffff; border: 1px solid #d8bebe; }
+.guest-live-date { display: block; font-size: 11px; color: var(--text-muted); }
+.guest-live-title { font-size: 12px; font-weight: 600; }
+
+.guest-social { text-align: center; background: #ffffff; padding-top: 18px; }
+.guest-social-active { background: rgba(102,173,134,0.1); }
+.guest-social-icon {
+  width: 40px; height: 40px; border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #ffffff; font-weight: 700; margin-bottom: 8px; background: #095227;
+}
+.guest-social-icon.fb { background: #095227; }
+.guest-social-icon.insta { background: linear-gradient(135deg, #66ad86, #095227); }
+.guest-social-icon.twitch { background: #000000; }
+.guest-social-icon.twitter { background: #000000; }
+.guest-social-value { font-size: 18px; font-weight: 700; color: #095227; }
+.guest-social-change { font-size: 11px; color: var(--text-muted); }
+
+.guest-growth { background: linear-gradient(180deg, rgba(102,173,134,0.1), rgba(102,173,134,0.03)); }
+.guest-floating-icon { box-shadow: 0 8px 20px rgba(9,82,39,0.3); }
+.guest-bars { margin-top: 12px; display: flex; align-items: flex-end; gap: 4px; height: 120px; }
+.guest-bars div { flex: 1; border-radius: 999px; background: #66ad86; }
+.guest-bars div:nth-child(3),.guest-bars div:nth-child(7),.guest-bars div:nth-child(12) { height: 90%; }
+.guest-bars div:nth-child(1),.guest-bars div:nth-child(5),.guest-bars div:nth-child(9),.guest-bars div:nth-child(14) { height: 60%; }
+.guest-bars div:nth-child(2),.guest-bars div:nth-child(4),.guest-bars div:nth-child(6),.guest-bars div:nth-child(8),.guest-bars div:nth-child(10),.guest-bars div:nth-child(11),.guest-bars div:nth-child(13),.guest-bars div:nth-child(15) { height: 40%; }
+.guest-overview { background: #ffffff; }
+.guest-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0 14px; }
+.guest-overview-item .guest-metric { font-size: 18px; }
+.guest-btn-full { width: 100%; justify-content: center; }
+
+/* GRIDS */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.grid-2 { display: grid; grid-template-columns: 2fr 2fr; gap: 16px; }
+
+/* BUTTONS */
+.btn {
+  border-radius: 999px; padding: 7px 14px; font-size: 13px;
+  border: 1px solid transparent; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.btn-primary { background: #095227; color: #ffffff; border-color: #095227; }
+.btn-primary:hover { background: #063d1c; }
+.btn-outline { background: #ffffff; border-color: #095227; color: #095227; }
+.btn-outline:hover { background: rgba(9,82,39,0.05); }
+.btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.6); color: #ffffff; }
+.btn-ghost:hover { background: rgba(0,0,0,0.15); }
+.btn-upgrade { background: #66ad86; border-color: #66ad86; color: #000000; font-weight: 600; }
+.btn-upgrade:hover { background: #559e77; }
+
+/* FILTER PILLS */
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-pill {
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid #d8bebe; background: #ffffff;
+  font-size: 13px; color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+}
+.filter-pill-active { border-color: #095227; color: #095227; background: rgba(9,82,39,0.06); }
+
+/* CALENDAR */
+.calendar-layout { align-items: flex-start; }
+.calendar-card { padding-bottom: 18px; }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.calendar-arrow {
+  border: none; border-radius: 999px; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: #d8bebe; cursor: pointer; color: #000000;
+}
+.calendar-arrow:hover { background: #095227; color: #ffffff; }
+.calendar-month { font-weight: 600; }
+.calendar-grid { background: rgba(216,190,190,0.12); border-radius: 14px; padding: 8px; }
+.calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.day {
+  min-height: 56px; border-radius: 12px; padding: 4px 5px;
+  background: #ffffff; border: 1px solid #d8bebe;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.day.today { border-color: #095227; background: rgba(9,82,39,0.06); }
+.day-number { font-size: 11px; font-weight: 600; }
+.day.today .day-number { color: #095227; }
+.dots { width: 100%; height: 5px; border-radius: 999px; background: #66ad86; }
+.dots.insta { background: #66ad86; }
+.dots.fb { background: #095227; }
+.dots.tiktok { background: #000000; }
+.dots.insta.fb { background: linear-gradient(90deg, #66ad86, #095227); }
+.dots.insta.fb.tiktok { background: linear-gradient(90deg, #66ad86, #095227, #000000); }
+
+.day-details .day-actions { display: flex; gap: 8px; margin: 4px 0 14px; }
+
+/* TABLE */
+.table-wrapper { width: 100%; overflow: auto; border-radius: 12px; border: 1px solid #d8bebe; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 10px; text-align: left; }
+thead { background: rgba(102,173,134,0.1); }
+tbody tr:nth-child(even) { background: rgba(216,190,190,0.08); }
+
+/* CONTENT EDITOR */
+.content-layout { align-items: flex-start; }
+.platform-toggle { display: flex; gap: 6px; margin-bottom: 10px; }
+.toggle-btn {
+  padding: 6px 10px; border-radius: 999px;
+  border: 1px solid #d8bebe; background: #ffffff; font-size: 13px; cursor: pointer;
+}
+.toggle-btn-active { border-color: #095227; background: rgba(9,82,39,0.06); color: #095227; }
+.text-input {
+  width: 100%; min-height: 120px; border-radius: 12px;
+  border: 1px solid #d8bebe; padding: 10px 12px;
+  font-family: inherit; margin-bottom: 8px; outline: none;
+}
+.text-input:focus { border-color: #66ad86; }
+.date-row { display: flex; gap: 8px; margin: 10px 0; }
+.input { flex: 1; border-radius: 10px; border: 1px solid #d8bebe; padding: 7px 10px; font-size: 13px; outline: none; }
+.input:focus { border-color: #66ad86; }
+.schedule-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
+.flex-spacer { flex: 1; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; border: 1px solid #d8bebe; font-size: 11px; background: #ffffff; }
+.chip-action { border-color: #095227; color: #095227; background: rgba(9,82,39,0.05); cursor: pointer; }
+.chip-action:hover { background: rgba(102,173,134,0.15); }
+
+/* SWITCH */
+.switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #d8bebe; transition: 0.2s; border-radius: 999px;
+}
+.slider:before {
+  position: absolute; content: ""; height: 14px; width: 14px;
+  left: 3px; bottom: 3px; background-color: #ffffff; transition: 0.2s; border-radius: 50%;
+}
+.switch input:checked + .slider { background-color: #095227; }
+.switch input:checked + .slider:before { transform: translateX(15px); }
+
+/* PHONE PREVIEW */
+.phone-preview .phone-shell { display: flex; justify-content: center; margin-top: 8px; }
+.phone-body {
+  width: 260px; height: 480px; border-radius: 28px;
+  background: #000000; padding: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.phone-body > div {
+  background: #ffffff; width: 100%; height: 100%;
+  border-radius: 22px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ig-topbar { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; }
+.ig-topbar-user { display: inline-flex; align-items: center; gap: 4px; }
+.ig-topbar-icons { font-size: 12px; }
+.ig-profile-header { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.ig-avatar-big { width: 64px; height: 64px; border-radius: 999px; background: #095227; position: relative; }
+.ig-avatar-big::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; background: #66ad86; }
+.ig-profile-stats { display: flex; gap: 14px; flex: 1; justify-content: space-between; }
+.ig-profile-stats div { text-align: center; }
+.ig-stat-number { font-size: 13px; font-weight: 700; }
+.ig-stat-label { font-size: 10px; color: var(--text-muted); }
+.ig-bio { font-size: 10px; margin-top: 4px; }
+.ig-name { font-weight: 600; margin-bottom: 2px; }
+.ig-bio-text { line-height: 1.3; }
+.ig-bio-link { margin-top: 2px; color: #095227; font-weight: 600; }
+.ig-story-row { display: flex; gap: 8px; margin-top: 6px; }
+.ig-story-bubble { width: 46px; height: 46px; border-radius: 999px; border: 2px solid #66ad86; display: flex; align-items: center; justify-content: center; font-size: 8px; text-align: center; }
+.ig-tabs { display: flex; justify-content: center; gap: 18px; margin-top: 6px; font-size: 12px; }
+.ig-tab { color: var(--text-muted); }
+.ig-tab-active { color: #095227; }
+.ig-grid { margin-top: 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; flex: 1; }
+.ig-grid div { background: #d8bebe; }
+
+/* COLLABORATION */
+.bullet-list { padding-left: 18px; font-size: 13px; color: var(--text-main); }
+.bullet-list li { margin-bottom: 6px; }
+
+/* PLANS */
+.profile-layout .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.plan { border-radius: 14px; border: 1px solid #d8bebe; padding: 10px 12px; }
+.plan-highlight { border-color: #095227; background: rgba(9,82,39,0.05); }
+.plan-name { font-weight: 700; color: #095227; }
+.plan-price { font-size: 16px; font-weight: 600; margin: 4px 0; }
+.plan-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.plan ul { padding-left: 16px; margin: 0 0 8px; font-size: 12px; }
+.plan ul li { margin-bottom: 3px; }
+.project-text { font-size: 13px; color: var(--text-main); margin-bottom: 8px; line-height: 1.6; }
+
+/* GUEST MODE */
+.guest-mode .sidebar, .guest-mode .top-nav { display: none; }
+.guest-mode .screen { display: none; }
+.guest-mode #screen-guest { display: block; }
+.guest-mode .content { padding-top: 24px; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .layout { flex-direction: column; }
+  .sidebar { display: none; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .profile-layout .plans { grid-template-columns: 1fr; }
+  .guest-row-top, .guest-row-socials, .guest-row-bottom { grid-template-columns: 1fr; }
+}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="logo-gaston.png" alt="Gaston" class="logo-img">
+        </div>
+        <nav class="top-nav">
+          <button class="top-nav-btn nav-item active" data-screen="dashboard">Analyses</button>
+          <button class="top-nav-btn nav-item" data-screen="calendar">Planification</button>
+          <button class="top-nav-btn nav-item" data-screen="content">Inbox</button>
+          <button class="top-nav-btn nav-item" data-screen="collaboration">SmartLinks</button>
+          <button class="top-nav-btn nav-item" data-screen="profile">Annonces</button>
+        </nav>
+        <div class="topbar-right">
+          <button class="btn btn-ghost" id="profile-switch">Mode invité</button>
+          <button class="btn btn-upgrade">Mettez à jour votre plan ✨</button>
+          <div class="user-pill">
+            <span class="user-avatar">M</span>
+            <span class="user-name">mely_graph ▾</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-section">
+            <div class="sidebar-title">Summary</div>
+            <button class="side-link side-link-active">
+              <span class="side-icon side-icon-tiktok"></span>
+              <span class="side-label">TikTok</span>
+            </button>
+            <button class="side-link">
+              <span class="side-icon side-icon-instagram"></span>
+              <span class="side-label">Instagram</span>
+            </button>
+            <button class="side-link">
+              <span class="side-icon side-icon-facebook"></span>
+              <span class="side-label">Facebook</span>
+            </button>
+            <button class="side-link">
+              <span class="side-icon side-icon-youtube"></span>
+              <span class="side-label">Youtube</span>
+            </button>
+            <button class="side-link">
+              <span class="side-icon side-icon-linkedin"></span>
+              <span class="side-label">LinkedIn</span>
+            </button>
+            <button class="side-link side-link-add">+ Plus de connexions</button>
+          </div>
+          <div class="sidebar-section sidebar-section-secondary">
+            <div class="sidebar-title">Rapports</div>
+            <button class="side-link"><span class="side-label">Hashtag Tracker</span></button>
+            <button class="side-link"><span class="side-label">Paramètres des marques…</span></button>
+          </div>
+        </aside>
+
+        <main class="content">
+
+          <!-- DASHBOARD INVITÉ -->
+          <section class="screen" id="screen-guest">
+            <div class="screen-header">
+              <h1>Dashboard invité – Statistiques réseaux sociaux</h1>
+              <p>Vue simple et visuelle des performances, inspirée des dashboards lumineux de plateformes analytics.</p>
+            </div>
+            <div class="guest-wrapper">
+              <div class="guest-row guest-row-top">
+                <div class="guest-card guest-income">
+                  <div class="guest-income-top">
+                    <div>
+                      <div class="guest-label">Total income</div>
+                      <div class="guest-income-value">$18,627.00</div>
+                    </div>
+                    <div class="guest-income-actions">
+                      <button class="btn btn-outline guest-btn-small">Balance</button>
+                      <button class="btn btn-primary guest-btn-small">Full report</button>
+                    </div>
+                  </div>
+                  <div class="guest-income-sub">
+                    Past week <span class="guest-positive">+13.2%</span>
+                    <span class="guest-muted">(153.2)</span>
+                  </div>
+                </div>
+                <div class="guest-card guest-live">
+                  <div class="guest-label">Previous live</div>
+                  <div class="guest-live-list">
+                    <div class="guest-live-item">
+                      <span class="guest-live-date">Mar 25 · 18:02</span>
+                      <span class="guest-live-title">Unbox Free Gifts Giveaway</span>
+                    </div>
+                    <div class="guest-live-item">
+                      <span class="guest-live-date">Mar 21 · 09:23</span>
+                      <span class="guest-live-title">Meetup with Instagram followers</span>
+                    </div>
+                    <div class="guest-live-item">
+                      <span class="guest-live-date">Mar 4 · 13:25</span>
+                      <span class="guest-live-title">Ask me anything!</span>
+                    </div>
+                    <div class="guest-live-item">
+                      <span class="guest-live-date">Feb 28 · 19:36</span>
+                      <span class="guest-live-title">Unbox Free Gifts Giveaway</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="guest-row guest-row-socials">
+                <div class="guest-card guest-social guest-social-active">
+                  <div class="guest-social-icon fb">f</div>
+                  <div class="guest-social-value">24.9k</div>
+                  <div class="guest-social-change">+11.6% (2817)</div>
+                </div>
+                <div class="guest-card guest-social">
+                  <div class="guest-social-icon insta">IG</div>
+                  <div class="guest-social-value">12.3k</div>
+                  <div class="guest-social-change">+11.6% (2817)</div>
+                </div>
+                <div class="guest-card guest-social">
+                  <div class="guest-social-icon twitch">TW</div>
+                  <div class="guest-social-value">10.7k</div>
+                  <div class="guest-social-change">+11.6% (2817)</div>
+                </div>
+                <div class="guest-card guest-social">
+                  <div class="guest-social-icon twitter">X</div>
+                  <div class="guest-social-value">19.2k</div>
+                  <div class="guest-social-change">+11.6% (2817)</div>
+                </div>
+              </div>
+              <div class="guest-row guest-row-bottom">
+                <div class="guest-card guest-growth">
+                  <div class="guest-row-between">
+                    <div>
+                      <div class="guest-label">Facebook followers growth</div>
+                      <div class="guest-muted">Feb 28 – Mar 28</div>
+                    </div>
+                    <div class="guest-social-icon fb guest-floating-icon">f</div>
+                  </div>
+                  <div class="guest-bars">
+                    <div></div><div></div><div></div><div></div><div></div>
+                    <div></div><div></div><div></div><div></div><div></div>
+                    <div></div><div></div><div></div><div></div><div></div>
+                  </div>
+                </div>
+                <div class="guest-card guest-overview">
+                  <div class="guest-label">Facebook overview</div>
+                  <div class="guest-overview-grid">
+                    <div class="guest-overview-item"><div class="guest-muted">Total unique users</div><div class="guest-metric">20.3k</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">New unique users</div><div class="guest-metric">753</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">Engagement rate</div><div class="guest-metric">8.3%</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">Total comments</div><div class="guest-metric">172k</div></div>
+                  </div>
+                  <button class="btn btn-primary guest-btn-full">Full report</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DASHBOARD -->
+          <section class="screen screen-active" id="screen-dashboard">
+            <div class="screen-header">
+              <h1>Dashboard – Statistiques réseaux sociaux</h1>
+              <p>Même vue que le mode invité, avec accès complet à toutes les fonctionnalités FlowSuite.</p>
+            </div>
+            <div class="guest-wrapper">
+              <div class="guest-row guest-row-top">
+                <div class="guest-card guest-income">
+                  <div class="guest-income-top">
+                    <div>
+                      <div class="guest-label">Total income</div>
+                      <div class="guest-income-value">$18,627.00</div>
+                    </div>
+                    <div class="guest-income-actions">
+                      <button class="btn btn-outline guest-btn-small">Balance</button>
+                      <button class="btn btn-primary guest-btn-small">Full report</button>
+                    </div>
+                  </div>
+                  <div class="guest-income-sub">
+                    Past week <span class="guest-positive">+13.2%</span>
+                    <span class="guest-muted">(153.2)</span>
+                  </div>
+                </div>
+                <div class="guest-card guest-live">
+                  <div class="guest-label">Previous live</div>
+                  <div class="guest-live-list">
+                    <div class="guest-live-item"><span class="guest-live-date">Mar 25 · 18:02</span><span class="guest-live-title">Unbox Free Gifts Giveaway</span></div>
+                    <div class="guest-live-item"><span class="guest-live-date">Mar 21 · 09:23</span><span class="guest-live-title">Meetup with Instagram followers</span></div>
+                    <div class="guest-live-item"><span class="guest-live-date">Mar 4 · 13:25</span><span class="guest-live-title">Ask me anything!</span></div>
+                    <div class="guest-live-item"><span class="guest-live-date">Feb 28 · 19:36</span><span class="guest-live-title">Unbox Free Gifts Giveaway</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="guest-row guest-row-socials">
+                <div class="guest-card guest-social guest-social-active"><div class="guest-social-icon fb">f</div><div class="guest-social-value">24.9k</div><div class="guest-social-change">+11.6% (2817)</div></div>
+                <div class="guest-card guest-social"><div class="guest-social-icon insta">IG</div><div class="guest-social-value">12.3k</div><div class="guest-social-change">+11.6% (2817)</div></div>
+                <div class="guest-card guest-social"><div class="guest-social-icon twitch">TW</div><div class="guest-social-value">10.7k</div><div class="guest-social-change">+11.6% (2817)</div></div>
+                <div class="guest-card guest-social"><div class="guest-social-icon twitter">X</div><div class="guest-social-value">19.2k</div><div class="guest-social-change">+11.6% (2817)</div></div>
+              </div>
+              <div class="guest-row guest-row-bottom">
+                <div class="guest-card guest-growth">
+                  <div class="guest-row-between">
+                    <div><div class="guest-label">Facebook followers growth</div><div class="guest-muted">Feb 28 – Mar 28</div></div>
+                    <div class="guest-social-icon fb guest-floating-icon">f</div>
+                  </div>
+                  <div class="guest-bars">
+                    <div></div><div></div><div></div><div></div><div></div>
+                    <div></div><div></div><div></div><div></div><div></div>
+                    <div></div><div></div><div></div><div></div><div></div>
+                  </div>
+                </div>
+                <div class="guest-card guest-overview">
+                  <div class="guest-label">Facebook overview</div>
+                  <div class="guest-overview-grid">
+                    <div class="guest-overview-item"><div class="guest-muted">Total unique users</div><div class="guest-metric">20.3k</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">New unique users</div><div class="guest-metric">753</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">Engagement rate</div><div class="guest-metric">8.3%</div></div>
+                    <div class="guest-overview-item"><div class="guest-muted">Total comments</div><div class="guest-metric">172k</div></div>
+                  </div>
+                  <button class="btn btn-primary guest-btn-full">Full report</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CALENDRIER -->
+          <section class="screen" id="screen-calendar">
+            <div class="screen-header">
+              <h1>Calendrier éditorial</h1>
+              <p>Une vue unifiée Instagram / Facebook / TikTok, pensée pour les PME et les freelances.</p>
+            </div>
+            <div class="filter-row">
+              <button class="filter-pill filter-pill-active">Instagram</button>
+              <button class="filter-pill filter-pill-active">Facebook</button>
+              <button class="filter-pill filter-pill-active">TikTok</button>
+              <button class="filter-pill">Stories uniquement</button>
+              <button class="filter-pill">Réels / TikTok</button>
+            </div>
+            <div class="grid-2 calendar-layout">
+              <div class="card calendar-card">
+                <div class="calendar-header">
+                  <button class="calendar-arrow">‹</button>
+                  <div class="calendar-month">Mars 2026</div>
+                  <button class="calendar-arrow">›</button>
+                </div>
+                <div class="calendar-grid">
+                  <div class="calendar-row calendar-weekdays">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                  </div>
+                  <div class="calendar-days">
+                    <div class="day"><span class="day-number">1</span><div class="dots insta fb"></div></div>
+                    <div class="day"><span class="day-number">2</span></div>
+                    <div class="day"><span class="day-number">3</span><div class="dots tiktok"></div></div>
+                    <div class="day today"><span class="day-number">4</span><div class="dots insta fb tiktok"></div></div>
+                    <div class="day"><span class="day-number">5</span></div>
+                    <div class="day"><span class="day-number">6</span><div class="dots insta"></div></div>
+                    <div class="day"><span class="day-number">7</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card day-details">
+                <div class="card-header">
+                  <h2>Détails du jour</h2>
+                  <p>Créez et modifiez vos posts, stories et réels avec liens, identifications, musiques et localisation.</p>
+                </div>
+                <div class="day-actions">
+                  <button class="btn btn-primary">+ Créer une publication</button>
+                  <button class="btn btn-outline">🎬 Créer un Réel / TikTok</button>
+                </div>
+                <div class="table-wrapper">
+                  <table>
+                    <thead><tr><th>Heure</th><th>Plateforme</th><th>Type</th><th>Statut</th></tr></thead>
+                    <tbody>
+                      <tr><td>09:00</td><td>Instagram</td><td>Story</td><td>Programmé</td></tr>
+                      <tr><td>14:00</td><td>TikTok</td><td>Réel</td><td>Brouillon</td></tr>
+                      <tr><td>18:30</td><td>Facebook</td><td>Post</td><td>Publié via app</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CONTENUS -->
+          <section class="screen" id="screen-content">
+            <div class="screen-header">
+              <h1>Éditeur de contenus</h1>
+              <p>Une interface pensée pour les parcours de Camille (freelance) et Marie (salariée en communication).</p>
+            </div>
+            <div class="grid-2 content-layout">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Composer</h2>
+                  <p>Créez stories, posts et réels avec liens, mentions, musique et localisation.</p>
+                </div>
+                <div class="platform-toggle">
+                  <button class="toggle-btn toggle-btn-active">Instagram</button>
+                  <button class="toggle-btn toggle-btn-active">Facebook</button>
+                  <button class="toggle-btn">TikTok</button>
+                </div>
+                <textarea class="text-input" placeholder="Texte de la publication, hashtags, mentions…"></textarea>
+                <div class="chip-row">
+                  <button class="chip chip-action">@ Identifier</button>
+                  <button class="chip chip-action">🔗 Lien cliquable</button>
+                  <button class="chip chip-action">🎵 Musique</button>
+                  <button class="chip chip-action">📍 Localisation</button>
+                </div>
+                <div class="date-row">
+                  <input type="text" class="input" placeholder="Date" />
+                  <input type="text" class="input" placeholder="Heure" />
+                </div>
+                <div class="schedule-row">
+                  <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                  <span>Programmer la publication</span>
+                  <span class="flex-spacer"></span>
+                  <button class="btn btn-primary">▶ Lancer un réel essai</button>
+                </div>
+              </div>
+              <div class="card phone-preview">
+                <div class="card-header">
+                  <h2>Prévisualisation mobile</h2>
+                  <p>Pour montrer au client ou au patron ce qui sera vu dans l'appli.</p>
+                </div>
+                <div class="phone-shell">
+                  <div class="phone-body">
+                    <div>
+                      <div class="ig-topbar">
+                        <span class="ig-topbar-user">mely_graph</span>
+                        <span class="ig-topbar-icons">＋ ☰</span>
+                      </div>
+                      <div class="ig-profile-header">
+                        <div class="ig-avatar-big"></div>
+                        <div class="ig-profile-stats">
+                          <div><div class="ig-stat-number">245</div><div class="ig-stat-label">Publications</div></div>
+                          <div><div class="ig-stat-number">3,4k</div><div class="ig-stat-label">Abonnés</div></div>
+                          <div><div class="ig-stat-number">214</div><div class="ig-stat-label">Abonnements</div></div>
+                        </div>
+                      </div>
+                      <div class="ig-bio">
+                        <div class="ig-name">Mely Graph</div>
+                        <div class="ig-bio-text">Social media manager · Tips & inspi pour PME.</div>
+                        <div class="ig-bio-link">flowsuite.app/mely</div>
+                      </div>
+                      <div class="ig-story-row">
+                        <div class="ig-story-bubble">Nouveautés</div>
+                        <div class="ig-story-bubble">Clients</div>
+                        <div class="ig-story-bubble">Avant / Après</div>
+                      </div>
+                      <div class="ig-tabs">
+                        <span class="ig-tab ig-tab-active">▢</span>
+                        <span class="ig-tab">▶</span>
+                        <span class="ig-tab">👥</span>
+                      </div>
+                      <div class="ig-grid">
+                        <div></div><div></div><div></div>
+                        <div></div><div></div><div></div>
+                        <div></div><div></div><div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- COLLABORATION -->
+          <section class="screen" id="screen-collaboration">
+            <div class="screen-header">
+              <h1>Collaboration & accès</h1>
+              <p>Clarifier qui fait quoi, pour éviter les confusions de Meta Business Suite.</p>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Équipe projet</h2>
+                  <p>Gestion des rôles et des droits pour Camille, Marie et Philippe.</p>
+                </div>
+                <div class="table-wrapper">
+                  <table>
+                    <thead><tr><th>Nom</th><th>Rôle</th><th>Accès</th><th>Statut</th></tr></thead>
+                    <tbody>
+                      <tr><td>Camille</td><td>CM freelance</td><td>Création + Programmation</td><td>Actif</td></tr>
+                      <tr><td>Marie</td><td>Responsable com'</td><td>Création + Validation</td><td>Actif</td></tr>
+                      <tr><td>Philippe</td><td>Patron stats</td><td>Dashboard patron</td><td>Actif</td></tr>
+                      <tr><td>Invité client</td><td>Client PME</td><td>Vue validation</td><td>En attente</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <button class="btn btn-primary">+ Inviter un collaborateur</button>
+              </div>
+              <div class="card">
+                <div class="card-header"><h2>Parcours utilisateur par rôle</h2></div>
+                <ul class="bullet-list">
+                  <li><strong>Camille – CM freelance :</strong> gère plusieurs clients sans se déconnecter, programme tout depuis le calendrier, suit les stats par client.</li>
+                  <li><strong>Marie – salariée PME :</strong> organise toutes ses publications dans un seul outil, collabore avec son équipe, gagne du temps sur les tâches répétitives.</li>
+                  <li><strong>Philippe – patron stats :</strong> consulte un dashboard ultra simplifié, comprend l'impact business sans jargon marketing.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFIL -->
+          <section class="screen" id="screen-profile">
+            <div class="screen-header">
+              <h1>Forfaits & projet FlowSuite</h1>
+              <p>Une alternative à un outil GAFAM, pensée pour les besoins réels des petites structures.</p>
+            </div>
+            <div class="grid-2 profile-layout">
+              <div class="card">
+                <div class="card-header"><h2>Forfaits adaptés à l'utilisation</h2></div>
+                <div class="plans">
+                  <div class="plan">
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price">9 € / mois</div>
+                    <div class="plan-subtitle">Pour freelances et petites structures</div>
+                    <ul><li>1 marque</li><li>3 réseaux sociaux</li><li>Calendrier éditorial de base</li></ul>
+                    <button class="btn btn-outline">Choisir</button>
+                  </div>
+                  <div class="plan plan-highlight">
+                    <div class="plan-name">Équipe</div>
+                    <div class="plan-price">29 € / mois</div>
+                    <div class="plan-subtitle">Pour équipes social media en PME</div>
+                    <ul><li>5 marques</li><li>Collaboration avancée</li><li>Workflow de validation</li></ul>
+                    <button class="btn btn-primary">Choisir</button>
+                  </div>
+                  <div class="plan">
+                    <div class="plan-name">Patron</div>
+                    <div class="plan-price">Sur mesure</div>
+                    <div class="plan-subtitle">Dashboard patron personnalisé</div>
+                    <ul><li>Vue synthétique KPI</li><li>Rapports automatiques</li><li>Accès invité sécurisé</li></ul>
+                    <button class="btn btn-outline">Contacter</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h2>Pourquoi FlowSuite ?</h2></div>
+                <p class="project-text">Nous avons choisi d'analyser Meta Business Suite car, malgré sa puissance, l'outil génère beaucoup de frustration au quotidien : interface lourde, gestion multi‑comptes confuse, statistiques difficiles à lire. FlowSuite se positionne comme une alternative plus intuitive, fluide et centrée sur les besoins de <strong>Camille</strong>, <strong>Marie</strong> et <strong>Philippe</strong>.</p>
+                <p class="project-text">L'interface est structurée autour de quelques espaces clés : un <strong>dashboard</strong> lisible, un <strong>calendrier éditorial</strong> central, un <strong>éditeur de contenus</strong> intuitif et un module de <strong>collaboration</strong> simple.</p>
+                <p class="project-text">Projet réalisé par <strong>Pauline · Amélie · Margaux</strong>, avec l'objectif de proposer une alternative crédible à un outil GAFAM, plus respectueuse des usages réels et du temps des utilisateurs.</p>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <script>
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.getAttribute("data-screen");
+    document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("screen-active"));
+    const screen = document.getElementById("screen-" + target);
+    if (screen) { screen.classList.add("screen-active"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+});
+
+const profileSwitchBtn = document.getElementById("profile-switch");
+if (profileSwitchBtn) {
+  let isGuest = false;
+  profileSwitchBtn.addEventListener("click", () => {
+    const userNameEl = document.querySelector(".user-name");
+    const body = document.body;
+    isGuest = !isGuest;
+    if (isGuest) {
+      profileSwitchBtn.textContent = "Mode complet";
+      if (userNameEl) userNameEl.textContent = "Invité ▾";
+      body.classList.add("guest-mode");
+    } else {
+      profileSwitchBtn.textContent = "Mode invité";
+      if (userNameEl) userNameEl.textContent = "mely_graph ▾";
+      body.classList.remove("guest-mode");
+      const defaultScreen = document.getElementById("screen-dashboard");
+      if (defaultScreen) {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("screen-active"));
+        defaultScreen.classList.add("screen-active");
+      }
+    }
+  });
+}
+
+document.querySelectorAll(".filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => pill.classList.toggle("filter-pill-active"));
+});
+    </script>
+  </body>
+</html>
